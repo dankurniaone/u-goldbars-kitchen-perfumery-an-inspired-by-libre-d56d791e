@@ -1,19 +1,25 @@
 import os
+from pathlib import Path
 
-ENTRY = """Libre-inspired kitchen perfume (my own blend, not YSL's formula): one 30g spray, about 15% fragrance.
-Tare the bottle on a 0.1g scale and weigh in, using a clean pipette per oil:
-Base: vanilla absolute 0.6g, white musk accord 0.5g, cedarwood oil 0.4g, ambroxan (ambergris accord) 0.2g.
-Heart: orange blossom absolute 0.5g, jasmine absolute 0.3g.
-Top: lavender oil 1.0g, mandarin oil 0.6g, petitgrain oil 0.4g, blackcurrant bud absolute 0.1g.
-Add perfumer's alcohol 25.4g. Cap, shake 30s, keep dark/cool 14 days, shaking daily in week one. Keep from flame. Lavender-citrus opens into white flowers over vanilla-musk; moderate sillage, about 4-6 hours on skin.
-Label/date it. Patch-test inner elbow once, wait 24h; skip wearing if it itches, burns, or reddens. Allergens: linalool, limonene."""
+ENTRY = """Libre-inspired DIY perfume (15 g spray)
+Original blend; use fragrance oils/accords, not raw ambergris.
+
+Top: lavender 0.4 g, mandarin 0.3 g, blackcurrant 0.2 g, petitgrain 0.2 g.
+Heart: lavender 0.3 g, orange blossom 0.4 g, jasmine 0.3 g.
+Base: musk 0.3 g, vanilla 0.3 g, cedar 0.2 g, ambergris accord 0.1 g.
+Perfumer's alcohol: 12.0 g.
+
+1. With a 0.1 g scale, weigh base, heart, then top into a clean 20 ml spray bottle.
+2. Add alcohol, cap, shake 30 seconds. Label with the date.
+3. Macerate 14 days in a dark cupboard; shake daily for 7 days, then rest undisturbed.
+4. Patch-test a drop on inner elbow; wait 24 hours before wearing. Stop if irritated.
+"""
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
