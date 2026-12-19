@@ -4,6 +4,6 @@
 
 # Kitchen Perfumery: An Inspired-by Libre Recipe
 
-A make.fun bounty entry: a short DIY perfume recipe for one 30g bottle, built from Libre's public notes with every ingredient weighed in grams. It is an original kitchen-table blend, not the proprietary formula.
+A make.fun bounty entry: a short DIY perfume recipe for one 15g spray, built from Libre's public notes with every ingredient weighed in grams. Lavender sits cold on top and warm in the heart, orange blossom bridges the two, and day 1, 7 and 14 sniff checks tell a first-time maker what to expect. It is an original kitchen-table blend, not the proprietary formula.
 
-Run it with `python3 main.py`. It writes the recipe to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` (or `/output` when that is unset).
+Run it with `python3 main.py`. It writes the recipe to `entry.txt` in `$MAKEFUN_OUTPUT_DIR`, `/output`, and `./output` where those paths are writable.
